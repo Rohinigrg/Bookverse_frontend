@@ -6,6 +6,7 @@ import { useForm } from "react-hook-form";
 import { classValidatorResolver } from "@hookform/resolvers/class-validator";
 import { LoginDto } from "@/app/lib/dto/login.dto";
 import { Eye, EyeOff } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 export default function LoginForm() {
   const [showPassword, setShowPassword] = useState(false);
@@ -23,8 +24,11 @@ export default function LoginForm() {
   });
 
   const onSubmit = (data: LoginDto) => {
-    alert(`Welcome back, ${data.email}! Ready to send to backend.`);
-  };
+  alert(`Welcome back, ${data.email}!`);
+  router.push("/dashboard");
+};
+
+  const router = useRouter();
 
   return (
     <form

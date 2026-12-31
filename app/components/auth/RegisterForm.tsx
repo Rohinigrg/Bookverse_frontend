@@ -6,6 +6,7 @@ import { useForm } from "react-hook-form";
 import { classValidatorResolver } from "@hookform/resolvers/class-validator";
 import { Eye, EyeOff } from "lucide-react";
 import { RegisterDto } from "@/app/lib/dto/register.dto";
+import { useRouter } from "next/navigation";
 
 export default function RegisterForm() {
   const [showPassword, setShowPassword] = useState(false);
@@ -27,9 +28,11 @@ export default function RegisterForm() {
   });
 
   const onSubmit = (data: RegisterDto) => {
-    alert(`Welcome to BookVerse, ${data.name}! Ready to send to backend.`);
-  };
+  alert(`Welcome to BookVerse, ${data.name}!`);
+  router.push("/dashboard");
+};
 
+const router = useRouter();
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
