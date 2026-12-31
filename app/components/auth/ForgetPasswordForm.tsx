@@ -20,33 +20,38 @@ export default function ForgetPasswordForm() {
     alert(`Password reset request for ${data.email}. Ready to send to backend.`);
   };
 
-  return (
-    <form
-      onSubmit={handleSubmit(onSubmit)}
-      noValidate
-      className="flex flex-col gap-4"
+ return (
+  <form
+    onSubmit={handleSubmit(onSubmit)}
+    noValidate
+    className="flex flex-col gap-5"
+  >
+    <div>
+      <label className="block text-sm font-medium text-[#56371f] mb-2">
+        Email Address
+      </label>
+
+      <input
+        type="email"
+        placeholder="Enter your registered email"
+        {...register("email")}
+        className="w-full rounded-md border border-gray-300 p-3 text-sm outline-none focus:border-[#70451f]"
+      />
+
+      {errors.email && (
+        <p className="text-sm text-red-500 mt-1">
+          {errors.email.message}
+        </p>
+      )}
+    </div>
+
+    <button
+      type="submit"
+      disabled={isSubmitting}
+      className="w-full rounded-lg bg-[#70451f] p-3 font-semibold text-white hover:bg-[#56371f]"
     >
-      <div>
-        <label>Email</label>
-        <input
-          type="email"
-          placeholder="Enter your registered email"
-          {...register("email")}
-          className="w-full rounded-lg border p-3"
-        />
-
-        {errors.email && (
-          <p className="text-sm text-red-500">{errors.email.message}</p>
-        )}
-      </div>
-
-      <button
-        type="submit"
-        disabled={isSubmitting}
-        className="rounded-lg bg-indigo-700 p-3 font-semibold text-white hover:bg-indigo-800"
-      >
-        Send Reset Link
-      </button>
-    </form>
-  );
+      Send Reset Link
+    </button>
+  </form>
+);
 }
